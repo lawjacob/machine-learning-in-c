@@ -8,14 +8,23 @@ int main(void)
     int m, n; // data X should have m row n var
     if (fp == NULL)
     {
-        printf("yay");
+        printf("file not found");
         return 1;
     }
-    printf("f");
     fscanf(fp, "%d", &m);
-    printf("n");
     fscanf(fp, "%d", &n);
-    printf("m:%d n:%d", m, n);
+    printf("m:%d n:%d\n", m, n);
+
+    matrix X;
+    init(&X, m, n);
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++)
+            fscanf(fp, "%lf", &X.content[i][j]);
+    }
+
+    print(&X);
+    free_mat(&X);
     fclose(fp);
     return 0;
 }
