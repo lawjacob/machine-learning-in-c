@@ -2,13 +2,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 const int NUMBER_OF_ITERATION = 1000;
-const double LEARNING_RATE = 0.1;
+const double LEARNING_RATE = 0.01;
 
 int main(void)
 {
 
     // file io
-    FILE *fp = fopen("test_data.txt", "r");
+    FILE *fp = fopen("data.txt", "r");
     int m, n; // data X should have m row n var
     if (fp == NULL)
     {
@@ -64,11 +64,31 @@ int main(void)
 
         b -= LEARNING_RATE * 2.0 / X.m * sum;
 
-        printf("w: \n");
-        print_vec(w, X.n);
-        printf("\n b: %lf\n", b);
-        printf("MSE: %lf\n", MSE);
+        if (it % 10 == 0)
+        {
+            printf("iteration: %d\n", it + 1);
+            printf("w: \n");
+            print_vec(w, X.n);
+            printf("\n b: %lf\n", b);
+            printf("MSE: %lf\n", MSE/X.m);
+            printf("==========");
+        }
     }
+
+    printf("summary:");
+    printf("w: \n");
+    print_vec(w, X.n);
+    printf("\n b: %lf\n", b);
+
+    double MSE;
+    for (int i = 0; i < X.m; i++)
+    {
+        double yhat = dot(&X, w, i) + b;
+        e[i] = yhat - y[i];
+        MSE += e[i] * e[i]/X.m;
+    }
+
+    printf("MSE: %lf\n", MSE);
 
     free(w);
     free(e);
