@@ -33,3 +33,11 @@ void free_mat(matrix *mat)
         free(mat->content[i]);
     free(mat->content);
 }
+
+double dot(matrix *mat, double* w,int i){
+    double result = 0;
+    for(int j=0;j<mat->n;j++){
+        result+=mat->content[i][j] * w[j];
+    }
+    return result;
+}
