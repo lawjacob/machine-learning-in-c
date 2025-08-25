@@ -17,7 +17,7 @@ void init(matrix *mat, int m, int n)
         mat->content[i] = calloc(n, sizeof(double));
 }
 
-void print(matrix *mat)
+void print_mat(matrix *mat)
 {
     for (int i = 0; i < mat->m; i++)
     {
@@ -25,6 +25,14 @@ void print(matrix *mat)
             printf("%lf ", mat->content[i][j]);
         printf("\n");
     }
+}
+
+void print_vec(double* arr, int size){
+    printf("<%lf",arr[0]);
+    for (int i=1;i<size;i++){
+        printf(", %lf", arr[i]);
+    }
+    printf(">");
 }
 
 void free_mat(matrix *mat)
@@ -41,3 +49,4 @@ double dot(matrix *mat, double* w,int i){
     }
     return result;
 }
+
